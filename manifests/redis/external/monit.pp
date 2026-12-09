@@ -1,5 +1,6 @@
 class ducktape::redis::external::monit (
   Boolean $enabled = true,
+  Enum['redis', 'valkey'] $provider = 'redis',
   String  $action  = 'restart',
   Hash $conn_tolerance = { cycles => 1 },
   Hash $restart_limit = $ducktape::monit_restart_limit,
@@ -23,10 +24,10 @@ class ducktape::redis::external::monit (
         action => $action,
         tolerance => $conn_tolerance,
       }
-      monit::check::service { 'redis-server':
-        group   => 'redis',
-        pidfile => '/var/run/redis/redis-server.pid',
-        binary  => '/usr/bin/redis-server',
+      monit::check::service { "${provider}-server":
+        group   => $provider,
+        pidfile => "/var/run/${provider}/${provider}-server.pid",
+        binary  => "/usr/bin/${provider}-server",
         tests   => [$connection_test,],
       }
     }
@@ -52,12 +53,12 @@ class ducktape::redis::external::monit (
           ],
           action => 'restart',
         }
-        monit::check::service { "redis-server-${name}":
-          group         => 'redis',
+        monit::check::service { "${provider}-server-${name}":
+          group         => $provider,
           # We use matching since pid behaviour is erratic
-          matching      => "/usr/bin/redis-server ${_real_bind}:${instance['port']}",
-          binary        => '/usr/bin/redis-server',
-          systemd_file  => "/etc/systemd/system/redis-server-${name}.service",
+          matching      => "/usr/bin/${provider}-server ${_real_bind}:${instance['port']}",
+          binary        => '/usr/bin/${provider}-server',
+          systemd_file  => "/etc/systemd/system/${provider}-server-${name}.service",
           tests         => [$connection_test,],
           restart_limit => $restart_limit,
         }
