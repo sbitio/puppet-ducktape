@@ -15,13 +15,15 @@ class ducktape::varnish::external::munin_node_plugin (
     }
     ensure_resource('munin::node::plugin::required_package', $required_packages)
 
-    if versioncmp($varnish::varnish_version, '4.0') >= 0 {
+    # puppet/varnish exposes the major version as a String or an Integer.
+    $varnish_major_version = String($varnish::major_version)
+    if versioncmp($varnish_major_version, '4') >= 0 {
       @munin::node::autoconf::exclusion { 'varnish_' : }
       $config = [
         'group varnish',
         'env.varnishstat varnishstat',
       ]
-      if versioncmp($varnish::varnish_version, '5.0') >= 0 {
+      if versioncmp($varnish_major_version, '5') >= 0 {
         $varnish_plugin = 'varnish5_'
         $source = 'puppet:///modules/ducktape/varnish/external/munin_node_plugin/varnish5_'
       }

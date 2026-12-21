@@ -80,7 +80,7 @@ Those are the modules we work with at present:
 * [sbitio/tomcat](https://github.com/sbitio/puppet-tomcat)
 * [pcfens/topbeat](https://forge.puppetlabs.com/pcfens/topbeat)
 * [sbog/twemproxy](https://forge.puppet.com/sbog/twemproxy)
-* [claranet/varnish](https://forge.puppetlabs.com/claranet/varnish)
+* [puppet/varnish](https://forge.puppetlabs.com/puppet/varnish)
 * [puppetlabs/vcsrepo](https://forge.puppetlabs.com/puppetlabs/vcsrepo)
 
 

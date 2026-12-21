@@ -6,19 +6,20 @@ class ducktape::varnish::external::monit (
   Hash $restart_limit = $ducktape::monit_restart_limit,
 ) {
   if $enabled {
-    $pidfile = $facts['os']['family'] ? {
+    $default_pidfile = $facts['os']['family'] ? {
       'Debian' => $facts['os']['distro']['codename'] ? {
         'wheezy' => '/var/run/varnishd.pid',
         default  => '/var/run/varnish.pid',
       },
       default  => '/var/run/varnish.pid',
     }
+    $pidfile = pick($varnish::varnish_pid_file_path, $default_pidfile)
 
     # Declare service check.
     $connection_test = {
       type     => 'connection',
       protocol => 'http',
-      port     => $varnish::listen_port,
+      port     => $varnish::varnish_listen_port,
       protocol_test => {
         request    => '/',
         hostheader => $varnish_host,
@@ -29,7 +30,7 @@ class ducktape::varnish::external::monit (
     #TODO# Provide a test for admin interface
     $adm_test = {
       type => 'connection',
-      port => $varnish::admin_port,
+      port => $varnish::varnish_admin_listen_port,
       action   => $action,
       tolerance => $conn_tolerance,
     }

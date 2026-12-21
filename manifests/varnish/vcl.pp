@@ -6,7 +6,7 @@ class ducktape::varnish::vcl (
 ) {
   if $enabled {
     if $vcl_source != undef {
-      $ensure = $varnish::varnish_version ? {
+      $ensure = $varnish::version ? {
         'absent' => 'absent',
         default  => 'present',
       }
